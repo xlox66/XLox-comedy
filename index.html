@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXROX AI - Build Anything</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo"><span>EX</span>ROX <small>AI</small></div>
+    <p class="side-label">WORKSPACE</p>
+
+    <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav" data-page="builder">✦ AI Website Builder</button>
+    <button class="nav" data-page="copilot">◈ AI Coding Copilot</button>
+    <button class="nav" data-page="editor">⌨ Code Editor</button>
+    <button class="nav" data-page="templates">▦ Templates</button>
+
+    <p class="side-label">PROJECTS</p>
+    <button class="nav" data-page="projects">▣ My Projects</button>
+    <button class="nav" data-page="github">◉ GitHub</button>
+    <button class="nav" data-page="deploy">↗ Deployments</button>
+    <button class="nav" data-page="domains">◎ Domains</button>
+
+    <div class="sidebar-bottom">
+      <div class="plan">
+        <strong>FREE PLAN</strong>
+        <p>Start building with EXROX AI.</p>
+        <button data-page="pricing">Upgrade Plan</button>
+      </div>
+      <p class="user">👤 EXROX Developer</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <span class="mobile-brand">EXROX AI</span>
+        <span class="breadcrumb">Workspace / <b id="pageName">Dashboard</b></span>
+      </div>
+      <div class="top-actions">
+        <span class="status">● All systems ready</span>
+        <button class="outline-btn" data-page="deploy">Deploy Project ↗</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <span class="eyebrow">YOUR UNIVERSAL DEVELOPMENT PLATFORM</span>
+        <h1>Build anything.<br><span>Make it happen.</span></h1>
+        <p>Create websites, applications and digital products using AI or your own code.</p>
+        <button class="primary-btn" data-page="builder">✦ Start Building</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>My Projects</span><h2 id="projectCount">0</h2><small>Saved locally</small></div>
+        <div class="stat"><span>Templates</span><h2>12+</h2><small>Ready to customize</small></div>
+        <div class="stat"><span>Code Languages</span><h2>10+</h2><small>Development support</small></div>
+        <div class="stat"><span>Deployment</span><h2>Ready</h2><small>Connect hosting</small></div>
+      </div>
+
+      <h2 class="section-title">What do you want to create?</h2>
+      <div class="quick-grid">
+        <div class="quick-card" data-page="builder"><span>✦</span><h3>AI Website Builder</h3><p>Describe your idea and generate a website.</p></div>
+        <div class="quick-card" data-page="copilot"><span>◈</span><h3>AI Coding Copilot</h3><p>Get assistance writing and debugging code.</p></div>
+        <div class="quick-card" data-page="editor"><span>⌨</span><h3>Code Editor</h3><p>Write HTML, CSS, JavaScript and Python.</p></div>
+        <div class="quick-card" data-page="templates"><span>▦</span><h3>Templates</h3><p>Start with professionally designed templates.</p></div>
+      </div>
+
+      <h2 class="section-title">Recent projects</h2>
+      <div id="recentProjects" class="project-list">No projects yet. Create your first website!</div>
+    </section>
+
+    <!-- AI WEBSITE BUILDER -->
+    <section class="page" id="builder">
+      <div class="page-heading">
+        <span class="eyebrow">AI DEVELOPMENT STUDIO</span>
+        <h1>AI Website Builder</h1>
+        <p>Describe any website or application you want to create.</p>
+      </div>
+
+      <div class="builder-box">
+        <label>What do you want to build?</label>
+        <textarea id="websitePrompt" placeholder="Example: Build a modern online shopping website with products, shopping cart, login page, payment options and admin dashboard..."></textarea>
+
+        <div class="builder-options">
+          <select id="siteType">
+            <option value="Business">Business Website</option>
+            <option value="E-commerce">E-commerce</option>
+            <option value="Education">Educational Website</option>
+            <option value="Healthcare">Healthcare Website</option>
+            <option value="Entertainment">Entertainment Website</option>
+            <option value="Agriculture">Agriculture Website</option>
+            <option value="Finance">Finance Website</option>
+            <option value="Portfolio">Portfolio</option>
+            <option value="Blog">Blog / News</option>
+            <option value="Custom">Custom Application</option>
+          </select>
+          <button class="primary-btn" id="generateBtn">✦ Generate Website</button>
+        </div>
+        <p class="hint">Connect an AI API to enable real AI-powered project generation.</p>
+      </div>
+
+      <div class="preview-heading">
+        <h2>Website Preview</h2>
+        <div>
+          <button class="outline-btn" id="refreshPreview">↻ Refresh</button>
+          <button class="outline-btn" id="saveProject">Save Project</button>
+        </div>
+      </div>
+      <iframe id="previewFrame" title="Website preview" sandbox="allow-scripts"></iframe>
+      <button class="primary-btn" id="downloadProject">↓ Download Website</button>
+    </section>
+
+    <!-- AI COPILOT -->
+    <section class="page" id="copilot">
+      <div class="page-heading">
+        <h1>AI Coding Copilot</h1>
+        <p>Your programming assistant for any development project.</p>
+      </div>
+
+      <div class="copilot-box">
+        <div class="chat-area" id="chatArea">
+          <div class="ai-message">
+            <b>EXROX AI Assistant</b>
+            <p>Hello! I can help you write code, explain programming, fix errors and build applications. What are you working on?</p>
+          </div>
+        </div>
+        <div class="chat-input">
+          <textarea id="aiQuestion" placeholder="Ask EXROX AI to write code, debug or build something..."></textarea>
+          <button class="primary-btn" id="askAI">Send ↑</button>
+        </div>
+        <p class="hint">Requires a connected AI backend for real responses.</p>
+      </div>
+    </section>
+
+    <!-- CODE EDITOR -->
+    <section class="page" id="editor">
+      <div class="page-heading">
+        <h1>Code Workspace</h1>
+        <p>Write, paste and manage your project source code.</p>
+      </div>
+
+      <div class="editor-toolbar">
+        <select id="language">
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="php">PHP</option>
+          <option value="json">JSON</option>
+          <option value="sql">SQL</option>
+        </select>
+        <button class="outline-btn" id="clearCode">Clear</button>
+        <button class="outline-btn" id="downloadCode">Download File</button>
+        <button class="primary-btn" id="runCode">▶ Run Preview</button>
+      </div>
+
+      <textarea class="code-editor" id="codeEditor" spellcheck="false" placeholder="Paste your HTML, CSS, JavaScript, Python or other source code here..."></textarea>
+      <div class="editor-output">
+        <h3>Output / Preview</h3>
+        <iframe id="codePreview" title="Code preview" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <!-- TEMPLATES -->
+    <section class="page" id="templates">
+      <div class="page-heading">
+        <h1>Website Templates</h1>
+        <p>Choose a starting point for your next project.</p>
+      </div>
+      <div class="template-grid" id="templateGrid"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="page" id="projects">
+      <div class="page-heading"><h1>My Projects</h1><p>Your saved website projects.</p></div>
+      <div id="allProjects" class="project-list">No projects created yet.</div>
+    </section>
+
+    <!-- GITHUB -->
+    <section class="page" id="github">
+      <div class="page-heading"><h1>GitHub Integration</h1><p>Connect your repositories and publish your code.</p></div>
+      <div class="integration-card">
+        <h2>◉ GitHub</h2>
+        <p>Connect your GitHub account to create repositories, push source code and manage projects.</p>
+        <button class="primary-btn" id="githubConnect">Connect GitHub</button>
+        <p class="hint">Requires a configured GitHub OAuth application and backend.</p>
+      </div>
+    </section>
+
+    <!-- DEPLOYMENT -->
+    <section class="page" id="deploy">
+      <div class="page-heading"><h1>EXROX Deploy</h1><p>Publish your website to the internet.</p></div>
+      <div class="integration-card">
+        <h2>🚀 Free Subdomain</h2>
+        <p>Choose your website address.</p>
+        <div class="domain-input">
+          <input id="subdomain" placeholder="mywebsite">
+          <span>.exrox.dev</span>
+        </div>
+        <button class="primary-btn" id="deployBtn">Deploy Website</button>
+        <p class="hint">A real deployment requires ownership of exrox.dev and a configured hosting backend.</p>
+        <div id="deployResult"></div>
+      </div>
+    </section>
+
+    <!-- DOMAINS -->
+    <section class="page" id="domains">
+      <div class="page-heading"><h1>Domain Marketplace</h1><p>Find a custom domain for your website.</p></div>
+      <div class="integration-card">
+        <h2>Find your perfect domain</h2>
+        <div class="domain-input">
+          <input id="domainSearch" placeholder="yourbrand">
+          <select id="domainExtension">
+            <option>.com</option>
+            <option>.site</option>
+            <option>.net</option>
+            <option>.org</option>
+          </select>
+        </div>
+        <button class="primary-btn" id="searchDomain">Search Domain</button>
+        <div id="domainResult"></div>
+        <p class="hint">Real availability and purchasing require an authorized Namecheap integration or reseller partnership.</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-heading"><h1>EXROX Plans</h1><p>Choose the right development plan.</p></div>
+      <div class="quick-grid">
+        <div class="stat"><h2>Free</h2><p>Basic builder, editor and templates.</p></div>
+        <div class="stat"><h2>Pro</h2><p>Higher AI limits and more resources.</p></div>
+        <div class="stat"><h2>Business</h2><p>Advanced tools and team features.</p></div>
+      </div>
+    </section>
+
+    <footer>© 2026 EXROX AI. Build Anything. Code Everything. Deploy Anywhere.</footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
